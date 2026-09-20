@@ -8,7 +8,7 @@ import styles from "./HandwrittenLetter.module.css";
 /* ── Default letter text ─────────────────────────────────── */
 const DEFAULT_LETTER = `Hi Mouni 🤍...
 
-Firstly, thanks for everything. Nenu konchem boring, introvert type... ekkuva mandi tho easy ga mingle avvanu, naa feelings kuda proper ga express cheyyalenu 😅. Kaani nenu ala unna kuda, nuvvu naatho matladav. Sometimes, I genuinely felt like maybe I’m something special to you.
+Firstly, thanks for everything. Nenu konchem boring, introvert type... ekkuva mandi tho easy ga mingle avvanu, naa feelings kuda proper ga express cheyyalenu 😅. Kaani nenu ala unna kuda, nuvvu naatho matladav. Sometimes, I genuinely felt like maybe I'm something special to you.
 
 Ee madhya nuvvu chaala gurthosthunnav. Em special reason kuda ledu... just ala, random ga edho oka time lo mana conversations gurthosthayi. Mana daggara unna aa small moments anni miss avuthunna.
 
@@ -21,6 +21,9 @@ And one more thing... nenu ninnu chaala saarlu ibbandhi pettanu. Daaniki really 
 Nen ninnu ignore chesthunna ani eppudu anukoku. Konni sarlu nene silent aipotha, anthe.
 
 Honestly, I always wanted to be with you. Kaani life lo konni things mana control lo undavu kadha.
+
+Nuvvu naa life lo eppatiki naa little Delulu ❤️ laane untav 😅.
+Konni people ni mana life lo kaligi undakapoyina, mana mind lo special place lo unchukuntam kadha. 🤍
 
 Nuvvu eppudu ilane chinna pillala allari chesthu, happy ga undu 😂. And please, ninnu nuvvu eppudu restrict cheskoku. Neeku nachinattu undu, neeku nachina things cheyyi.
 
@@ -158,7 +161,7 @@ export default function HandwrittenLetter() {
 
       {/* ── Roopendra's signature ── */}
       <div className={styles.signatureBlock}>
-        <span className={styles.signatureYours}>Yours</span>
+        <span className={styles.signatureYours} style={{ textDecoration: "line-through", textDecorationColor: "rgba(255,255,255,0.5)" }}>Yours</span>
         <span className={styles.signatureName}>Roopendra</span>
       </div>
 
