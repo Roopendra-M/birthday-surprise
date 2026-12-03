@@ -10,13 +10,13 @@ import styles from "./gallery-page.module.css";
    Gallery data
 ══════════════════════════════════════════════════ */
 const MEMORIES = [
-  { id: 1, src: "/photos/file_0000000022a071faa1310622e4732cd2.png", caption: "Our first chapter 💕",       rot: -3 },
-  { id: 2, src: "/photos/ChatGPT Image Aug 29, 2026, 11_06_34 PM.png", caption: "You & me 🌸",           rot: 2  },
-  { id: 3, src: "/photos/IMG_20260301_140042.jpg",                    caption: "Shopping dates 🛍️",       rot: -2 },
-  { id: 4, src: "/photos/IMG_20260301_140056.jpg",                    caption: "Together always ❤️",     rot: 3  },
-  { id: 5, src: "/photos/IMG_20260307_204136.jpg",                    caption: "Night vibes ✨",          rot: -1 },
-  { id: 6, src: "/photos/SAVE_20260311_174458.jpg",                   caption: "Stuck in your eyes 👁️", rot: 2  },
-  { id: 7, src: "/photos/nothing.jpg",                                caption: "Beautiful you 🌺",       rot: -3 },
+  { id: 1, src: "/photos/file_0000000022a071faa1310622e4732cd2.png", caption: "Our first chapter 💕",       rot: -3, note: "This is where it all started... 🌸" },
+  { id: 2, src: "/photos/ChatGPT Image Aug 29, 2026, 11_06_34 PM.png", caption: "You & me 🌸",           rot: 2,  note: "I saw many eyes, but got stuck in yours 👁️💕" },
+  { id: 3, src: "/photos/IMG_20260301_140042.jpg",                    caption: "Shopping dates 🛍️",       rot: -2, note: "You make everything more fun 😄✨" },
+  { id: 4, src: "/photos/IMG_20260301_140056.jpg",                    caption: "Together always ❤️",     rot: 3,  note: "Together even in ordinary moments 💕" },
+  { id: 5, src: "/photos/IMG_20260307_204136.jpg",                    caption: "Night vibes ✨",          rot: -1, note: "Some nights I just want to tell you everything 🌙" },
+  { id: 6, src: "/photos/SAVE_20260311_174458.jpg",                   caption: "Stuck in your eyes 👁️", rot: 2,  note: "Nuvvu naa little Delulu laane untav 🥺❤️" },
+  { id: 7, src: "/photos/nothing.jpg",                                caption: "Beautiful you 🌺",       rot: -3, note: "Ila eppudu hastunte... best feeling undi 😊" },
 ];
 
 type Direction = 1 | -1;
@@ -183,6 +183,19 @@ export default function GalleryPage() {
                 />
               ))}
             </div>
+
+            {/* Romantic love note for this photo */}
+            <AnimatePresence mode="wait">
+              <motion.div key={`note-${index}`}
+                className={styles.loveNote}
+                initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.4 }}>
+                <span className={styles.loveNoteHeart}>💕</span>
+                <span className={styles.loveNoteText}>{mem.note}</span>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 

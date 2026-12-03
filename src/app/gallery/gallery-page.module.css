@@ -209,3 +209,33 @@
 }
 .lbNavBtn:hover { background:rgba(249,123,184,.18); }
 .lbCounter { font-family:var(--font-baloo),sans-serif; font-size:0.85rem; color:var(--pink-text-muted); }
+
+/* -- Love note per photo ----------------------------------- */
+.loveNote {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  background: linear-gradient(135deg, rgba(255,240,248,0.92), rgba(255,255,255,0.88));
+  border: 1px solid rgba(249,123,184,0.4);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(180,40,100,0.1);
+  margin: 0.5rem auto 0;
+  width: fit-content;
+  max-width: 90%;
+}
+.loveNoteHeart {
+  font-size: 1rem;
+  flex-shrink: 0;
+  animation: heartPulse 1.8s ease-in-out infinite;
+}
+@keyframes heartPulse {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.3); }
+}
+.loveNoteText {
+  font-family: var(--font-patrick), cursive;
+  font-size: 0.9rem;
+  color: #7a2048;
+  font-style: italic;
+}

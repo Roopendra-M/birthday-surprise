@@ -117,3 +117,60 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: -4px;
 }
 
+/* ══════════════════════════════════════════════════════════
+   PERFORMANCE — GPU compositing hints
+══════════════════════════════════════════════════════════ */
+
+/* Force GPU layer for animated elements */
+[class*="animate-"],
+[style*="animation"],
+[style*="transform"] {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Smooth image rendering globally */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Reduce motion for accessibility & low-end devices */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   SMOOTH PAGE TRANSITIONS
+══════════════════════════════════════════════════════════ */
+main {
+  animation: pageFadeIn 0.4s ease-out both;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   ROMANTIC GLOBAL ENHANCEMENTS
+══════════════════════════════════════════════════════════ */
+
+/* Soft glow on all primary buttons */
+button[class*="continue"],
+button[class*="Btn"],
+button[class*="btn"] {
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow 0.2s ease !important;
+}
+
+/* Silky smooth framer-motion transitions */
+[data-framer-component-type] {
+  will-change: transform, opacity;
+}
+
+

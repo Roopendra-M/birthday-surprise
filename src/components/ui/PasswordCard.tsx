@@ -289,6 +289,23 @@ export default function PasswordCard() {
             >
               psst… it&apos;s something I always say 🤫
             </motion.p>
+
+            {/* Romantic floating notes */}
+            <motion.div
+              className={styles.floatingNotes}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.1 }}
+            >
+              {["💌","🌸","✨","💕","🎁"].map((e, i) => (
+                <motion.span key={i}
+                  style={{ display: "inline-block", fontSize: "1.2rem", margin: "0 0.3rem" }}
+                  animate={{ y: [0, -8, 0], rotate: [-5, 5, -5] }}
+                  transition={{ duration: 2.4 + i*0.3, repeat: Infinity, delay: i*0.4 }}>
+                  {e}
+                </motion.span>
+              ))}
+            </motion.div>
           </motion.div>
         </motion.div>
       ) : (

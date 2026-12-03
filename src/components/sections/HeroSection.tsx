@@ -145,6 +145,26 @@ export default function HeroSection() {
               </motion.span>
               &nbsp;just for you
             </motion.p>
+
+            {/* Chibi couple sneak peek */}
+            <motion.div
+              variants={fadeUpVariant}
+              className={styles.chibiPreview}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/chibi/couple-standing.png"
+                alt="Us 💕"
+                className={styles.chibiImg}
+              />
+              <motion.span
+                className={styles.chibiLabel}
+                animate={{ opacity: [0.7, 1, 0.7] }}
+                transition={{ duration: 2.4, repeat: Infinity }}
+              >
+                Our little story awaits&nbsp;🌸
+              </motion.span>
+            </motion.div>
           </div>
 
           {/* ── Right: Illustration ── */}

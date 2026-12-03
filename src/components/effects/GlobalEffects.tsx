@@ -1,15 +1,5 @@
 "use client";
 
-/**
- * GlobalEffects — Client Component wrapper for site-wide effects.
- *
- * Uses `ssr: false` for all imports because these components depend on:
- *  - window / document (CursorEffects)
- *  - HTMLAudioElement   (MusicPlayer)
- *
- * This wrapper lives in the root layout so effects are present on every page.
- */
-
 import dynamic from "next/dynamic";
 
 const MusicPlayer = dynamic(
@@ -22,11 +12,17 @@ const CursorEffects = dynamic(
   { ssr: false }
 );
 
+const VisitorTracker = dynamic(
+  () => import("@/components/effects/VisitorTracker"),
+  { ssr: false }
+);
+
 export default function GlobalEffects() {
   return (
     <>
       <MusicPlayer />
       <CursorEffects />
+      <VisitorTracker />
     </>
   );
 }

@@ -1,0 +1,190 @@
+/* ============================================================
+   ChibiCouple.module.css  — reference-matched chibi anime style
+   ============================================================ */
+
+.characterWrap {
+  position: relative;
+  display: inline-block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.characterSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 8px 18px rgba(60, 10, 30, 0.18));
+}
+
+/* ── Idle breathing ───────────────────────────────────────── */
+.idleBody {
+  transform-origin: 50% 60%;
+  animation: gentleBreathe 2.8s ease-in-out infinite;
+}
+
+/* ── Walk cycle ───────────────────────────────────────────── */
+.walkBody {
+  transform-origin: 50% 70%;
+  animation: walkBob 0.72s ease-in-out infinite;
+}
+.walkLegL { transform-origin: 44% 72%; animation: legSwingL 0.72s ease-in-out infinite; }
+.walkLegR { transform-origin: 56% 72%; animation: legSwingR 0.72s ease-in-out infinite; }
+.walkArmL { transform-origin: 36% 50%; animation: armSwingL 0.72s ease-in-out infinite; }
+.walkArmR { transform-origin: 64% 50%; animation: armSwingR 0.72s ease-in-out infinite; }
+
+/* ── Girl walk ────────────────────────────────────────────── */
+.girlWalkBody  { transform-origin: 50% 70%; animation: walkBob 0.72s ease-in-out infinite 0.14s; }
+.girlWalkFootL { transform-origin: 44% 76%; animation: footStepL 0.72s ease-in-out infinite 0.14s; }
+.girlWalkFootR { transform-origin: 56% 76%; animation: footStepR 0.72s ease-in-out infinite 0.14s; }
+.girlSareeSway { transform-origin: 50% 56%; animation: sareeSway 0.72s ease-in-out infinite 0.14s; }
+
+/* ── Head expressions ────────────────────────────────────── */
+.headNodSmile  { transform-origin: 50% 46%; animation: headGentleNod 3.6s ease-in-out infinite; }
+.headGlanceBoy { transform-origin: 50% 46%; animation: headGlanceLeft 4.8s ease-in-out infinite; }
+.headSurprised { transform-origin: 50% 46%; animation: headLookUp 1.8s ease-in-out infinite alternate; }
+.headLapLoving { transform-origin: 50% 46%; animation: headTiltLoving 4s ease-in-out infinite; }
+
+/* ── Hair ─────────────────────────────────────────────────── */
+.hairBreeze       { transform-origin: 50% 10%; animation: hairWave 3.2s ease-in-out infinite; }
+.hairBreezeStrong { transform-origin: 50% 10%; animation: hairWaveStrong 3.4s ease-in-out infinite; }
+.jhumkaSway  { transform-origin: 50% 0%; animation: jhumkaSwing 2.4s ease-in-out infinite; }
+.jhumkaSwayR { transform-origin: 50% 0%; animation: jhumkaSwing 2.4s ease-in-out infinite 0.3s; }
+
+/* ── Offer / Receive arms ────────────────────────────────── */
+.offerArmR   { transform-origin: 64% 50%; animation: offerExtend 1.6s ease-in-out infinite alternate; }
+.receiveArmL { transform-origin: 36% 50%; animation: receiveReach 1.4s ease-in-out infinite alternate; }
+
+/* ── Lap scene ───────────────────────────────────────────── */
+.boySettleLap   { transform-origin: 50% 72%; animation: boySettleOnLap 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.boySleepChest  { transform-origin: 60% 72%; animation: sleepBreathe 3.4s ease-in-out infinite; }
+.boySleepHair   { transform-origin: 50% 60%; animation: hairPatReact 2.2s ease-in-out infinite; }
+.girlStrokeArm  { transform-origin: 36% 52%; animation: strokeHairMotion 2.2s ease-in-out infinite; }
+.girlStrokeHand { transform-origin: 50% 60%; animation: strokeHandTilt 2.2s ease-in-out infinite; }
+.sleepZ         { animation: floatSleepZ 3.2s ease-in-out infinite; }
+
+/* ── Keyframes ────────────────────────────────────────────── */
+@keyframes gentleBreathe {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50%       { transform: translateY(-2.5px) scaleY(1.012); }
+}
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
+}
+@keyframes legSwingL {
+  0%, 100% { transform: rotate(-18deg); }
+  50%       { transform: rotate(18deg); }
+}
+@keyframes legSwingR {
+  0%, 100% { transform: rotate(18deg); }
+  50%       { transform: rotate(-18deg); }
+}
+@keyframes armSwingL {
+  0%, 100% { transform: rotate(16deg); }
+  50%       { transform: rotate(-16deg); }
+}
+@keyframes armSwingR {
+  0%, 100% { transform: rotate(-16deg); }
+  50%       { transform: rotate(16deg); }
+}
+@keyframes footStepL {
+  0%, 100% { transform: translateX(-5px) translateY(0px) rotate(-6deg); }
+  50%       { transform: translateX(6px) translateY(-4px) rotate(6deg); }
+}
+@keyframes footStepR {
+  0%, 100% { transform: translateX(6px) translateY(-4px) rotate(6deg); }
+  50%       { transform: translateX(-5px) translateY(0px) rotate(-6deg); }
+}
+@keyframes sareeSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%       { transform: rotate(1.5deg); }
+}
+@keyframes hairWave {
+  0%, 100% { transform: rotate(-2deg) skewX(0deg); }
+  50%       { transform: rotate(3.5deg) skewX(2deg); }
+}
+@keyframes hairWaveStrong {
+  0%, 100% { transform: rotate(-3deg) translateX(0px); }
+  35%       { transform: rotate(5deg) translateX(5px); }
+  70%       { transform: rotate(1.5deg) translateX(2px); }
+}
+@keyframes jhumkaSwing {
+  0%, 100% { transform: rotate(-6deg); }
+  50%       { transform: rotate(7deg); }
+}
+@keyframes headGentleNod {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 65%  { transform: rotate(5deg); }
+}
+@keyframes headGlanceLeft {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  68%, 85%      { transform: rotate(-9deg) translateX(-2px); }
+}
+@keyframes headLookUp {
+  0%   { transform: rotate(-6deg) translateY(0px); }
+  100% { transform: rotate(-13deg) translateY(-3px); }
+}
+@keyframes headTiltLoving {
+  0%, 100% { transform: rotate(4deg); }
+  50%       { transform: rotate(9deg) translateY(1px); }
+}
+@keyframes offerExtend {
+  0%   { transform: rotate(-10deg) translate(0, 0); }
+  100% { transform: rotate(-28deg) translate(5px, -4px); }
+}
+@keyframes receiveReach {
+  0%   { transform: rotate(12deg); }
+  100% { transform: rotate(28deg); }
+}
+@keyframes boySettleOnLap {
+  0%   { transform: translate(20px, -18px) rotate(14deg); opacity: 0.85; }
+  65%  { transform: translate(2px, -2px) rotate(1deg); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+@keyframes sleepBreathe {
+  0%, 100% { transform: scaleY(1) translateY(0); }
+  50%       { transform: scaleY(1.028) translateY(-2px); }
+}
+@keyframes hairPatReact {
+  0%, 100% { transform: scaleY(1); }
+  45%       { transform: scaleY(0.95) translateY(2px); }
+}
+@keyframes strokeHairMotion {
+  0%   { transform: rotate(0deg) translate(0, 0); }
+  30%  { transform: rotate(10deg) translate(4px, 3px); }
+  65%  { transform: rotate(19deg) translate(11px, 7px); }
+  85%  { transform: rotate(6deg) translate(2px, -3px); }
+  100% { transform: rotate(0deg) translate(0, 0); }
+}
+@keyframes strokeHandTilt {
+  0%, 100% { transform: rotate(0deg); }
+  50%       { transform: rotate(-10deg); }
+}
+@keyframes floatSleepZ {
+  0%   { transform: translate(0, 0) scale(0.75); opacity: 0; }
+  25%  { opacity: 0.9; }
+  85%  { opacity: 0.7; }
+  100% { transform: translate(16px, -30px) scale(1.2); opacity: 0; }
+}
+
+/* ── Naughty wink eye ────────────────────────────────────── */
+.naughtyWinkEye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: naughtyWink 4.5s ease-in-out infinite;
+}
+@keyframes naughtyWink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  92%, 96%      { transform: scaleY(0.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walkBody, .walkLegL, .walkLegR, .walkArmL, .walkArmR,
+  .girlWalkBody, .girlWalkFootL, .girlWalkFootR, .girlSareeSway,
+  .idleBody, .hairBreeze, .hairBreezeStrong, .jhumkaSway, .jhumkaSwayR,
+  .headGlanceBoy, .headNodSmile, .headSurprised, .headLapLoving,
+  .offerArmR, .receiveArmL, .boySleepChest, .boySleepHair,
+  .girlStrokeArm, .girlStrokeHand, .sleepZ, .naughtyWinkEye {
+    animation: none !important;
+  }
+}

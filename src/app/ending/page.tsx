@@ -4,7 +4,6 @@ import { useEffect, useCallback, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import BackgroundEffects from "@/components/effects/BackgroundEffects";
-import HeroIllustration from "@/components/ui/HeroIllustration";
 import styles from "./ending-page.module.css";
 
 /* ══════════════════════════════════════════════════
@@ -293,16 +292,33 @@ export default function EndingPage() {
           </motion.p>
         </motion.div>
 
-        {/* Cute illustration */}
+        {/* Chibi couple — more personal than hero illustration */}
         <motion.div className={styles.illustrationWrap}
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.75, ease: [0.34,1.56,0.64,1] }}>
           <motion.div
-            animate={{ y: [0, -14, 0] }}
-            transition={{ duration: 3.5, ease: "easeInOut", repeat: Infinity }}>
-            <HeroIllustration className={styles.illustration} />
+            animate={{ y: [0, -12, 0] }}
+            transition={{ duration: 3.8, ease: "easeInOut", repeat: Infinity }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/chibi/terrace-sitting.png"
+              alt="Us together 💕"
+              className={styles.illustration}
+              style={{ objectFit: "contain", objectPosition: "center" }}
+            />
           </motion.div>
+        </motion.div>
+
+        {/* Romantic closing message */}
+        <motion.div className={styles.closingMessage}
+          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.6 }}>
+          <p className={styles.closingText}>
+            &ldquo;Mana madhya em jarigina, manam kalisi spend chesina aa small moments naaku
+            eppudu special gaane untayi. Nuvvu naa little Delulu laane untav ❤️&rdquo;
+          </p>
+          <span className={styles.closingFrom}>— Roopendra 💙</span>
         </motion.div>
 
         {/* ── Action buttons ── */}

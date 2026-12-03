@@ -1,0 +1,211 @@
+/* ============================================================
+   InteractiveMiniActivity.module.css
+   Warm glassmorphic playable cards matching scene aesthetics
+   ============================================================ */
+
+.panel {
+  position: relative;
+  width: 100%;
+  background: rgba(255, 250, 253, 0.93);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(244, 114, 182, 0.55);
+  border-radius: 1.5rem;
+  padding: 1.05rem 1.2rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22), 0 0 24px rgba(249, 123, 184, 0.18);
+  color: #5b183a;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.panelDark {
+  background: rgba(30, 19, 58, 0.9);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #f8f5ff;
+}
+
+.heading {
+  font-family: var(--font-baloo), sans-serif;
+  font-size: clamp(1rem, 2.3vw, 1.18rem);
+  font-weight: 800;
+  color: #9d174d;
+}
+
+.panelDark .heading {
+  color: #ddd6fe;
+}
+
+.sub {
+  font-family: var(--font-patrick), cursive;
+  font-size: 0.98rem;
+  color: #7d3659;
+}
+
+.panelDark .sub {
+  color: #c4b5fd;
+}
+
+/* ── Diya Lighting Row ───────────────────────────────────── */
+.diyaRow {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  flex-wrap: wrap;
+}
+
+.diyaCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.7rem 0.85rem;
+  min-width: 106px;
+  border-radius: 1rem;
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  background: rgba(255, 251, 235, 0.85);
+  color: #78350f;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.diyaCard:hover {
+  transform: translateY(-3px);
+  border-color: #f59e0b;
+}
+
+.diyaLit {
+  background: linear-gradient(155deg, #fef3c7, #fde68a);
+  border-color: #d97706;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.35);
+}
+
+.diyaFlameGlow {
+  animation: flameFlicker 0.8s ease-in-out infinite alternate;
+}
+
+.diyaLabel {
+  font-family: var(--font-patrick), cursive;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* ── Choice Pill Buttons ─────────────────────────────────── */
+.choiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.choicePill {
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 114, 182, 0.48);
+  background: white;
+  color: #831843;
+  font-family: var(--font-baloo), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.choicePill:hover {
+  background: #fdf2f8;
+  transform: scale(1.04);
+}
+
+.choicePillActive {
+  background: var(--gradient-button);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(233, 30, 120, 0.35);
+}
+
+/* ── Pani Puri Maker Stage ───────────────────────────────── */
+.puriBuildBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.45rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: white;
+  font-family: var(--font-baloo), sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.35);
+}
+
+.puriSteps {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-family: var(--font-baloo), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9a3412;
+}
+
+/* ── Star Sky Grid ───────────────────────────────────────── */
+.starGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.starBtn {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.95rem;
+  border: 1.5px solid rgba(196, 181, 253, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ede9fe;
+  font-family: var(--font-patrick), cursive;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.starBtn:hover {
+  border-color: #fde047;
+  transform: translateY(-2px);
+}
+
+.starBtnLit {
+  background: rgba(167, 139, 250, 0.26);
+  border-color: #fde047;
+  color: #fef9c3;
+  box-shadow: 0 0 18px rgba(253, 224, 71, 0.25);
+}
+
+/* ── Action CTA ──────────────────────────────────────────── */
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--gradient-button);
+  color: white;
+  font-family: var(--font-baloo), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+}
+
+@keyframes flameFlicker {
+  from { transform: scale(0.95) rotate(-3deg); opacity: 0.88; }
+  to   { transform: scale(1.08) rotate(3deg); opacity: 1; }
+}

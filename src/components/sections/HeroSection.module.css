@@ -213,6 +213,39 @@
   .footNote { justify-content: center; }
 }
 
+/* ── Chibi couple preview on hero ────────────────────────── */
+.chibiPreview {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(249,123,184,0.35);
+  border-radius: 999px;
+  width: fit-content;
+  box-shadow: 0 4px 20px rgba(180,40,100,0.1);
+}
+.chibiImg {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  object-position: top center;
+  border-radius: 50%;
+  background: rgba(255,230,244,0.6);
+}
+.chibiLabel {
+  font-family: var(--font-patrick), cursive;
+  font-size: 0.88rem;
+  color: var(--pink-text);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .chibiPreview { margin: 0 auto; }
+}
+
 /* ── Illustration side ───────────────────────────────────── */
 .illustrationSide {
   position: relative;
