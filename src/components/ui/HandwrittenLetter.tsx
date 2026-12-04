@@ -210,12 +210,12 @@ export default function HandwrittenLetter() {
           <span className={styles.signatureName}>Roopendra</span>
         </div>
 
-        {/* ── Continue button — opens pop-up ── */}
+        {/* ── Continue button — goes to song first ── */}
         <AnimatePresence>
           {done && !editing && (
             <motion.button
               className={styles.continueBtn}
-              onClick={() => setShowModal(true)}
+              onClick={() => router.push("/song")}
               initial={{ opacity: 0, y: 16, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0 }}

@@ -339,6 +339,14 @@ export default function EndingPage() {
             📤&nbsp;Share
           </motion.button>
 
+          {/* Gaali Vaaluga Song */}
+          <motion.button className={styles.secondaryBtn}
+            onClick={() => router.push("/song")}
+            whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }}
+            style={{ background: "linear-gradient(135deg,#fff0f8,#ffe4f4)", borderColor: "rgba(249,123,184,0.5)" }}>
+            🎵&nbsp;Our Song
+          </motion.button>
+
           {/* Download Memories ZIP */}
           <motion.button
             className={styles.secondaryBtn}
